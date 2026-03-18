@@ -1,0 +1,70 @@
+audio:
+  sample_rate: 16000
+  channels: 1
+  block_size: 1024
+  buffer_seconds: 5.0
+  device: null  # null = system default
+
+classification:
+  model_path: "models/yamnet.tflite"
+  class_map_path: "models/yamnet_class_map.csv"
+  inference_interval_ms: 480
+  confidence_threshold: 0.3
+  ambiguity_range: [0.3, 0.7]
+
+wake_word:
+  enabled: false
+  models: []
+  threshold: 0.5
+
+alerts:
+  rules:
+    - name: "Door Knock"
+      event_type: "door_knock"
+      min_confidence: 0.5
+      cooldown_seconds: 10
+      enabled: true
+    - name: "Glass Break"
+      event_type: "glass_break"
+      min_confidence: 0.4
+      cooldown_seconds: 30
+      enabled: true
+    - name: "Baby Crying"
+      event_type: "baby_cry"
+      min_confidence: 0.5
+      cooldown_seconds: 15
+      enabled: true
+    - name: "Smoke Alarm"
+      event_type: "smoke_alarm"
+      min_confidence: 0.3
+      cooldown_seconds: 5
+      enabled: true
+    - name: "Dog Bark"
+      event_type: "dog_bark"
+      min_confidence: 0.5
+      cooldown_seconds: 10
+      enabled: true
+  thresholds:
+    - name: "Loud Noise"
+      db_threshold: 85.0
+      duration_seconds: 0.5
+      cooldown_seconds: 5
+      enabled: true
+
+recording:
+  enabled: true
+  duration_seconds: 5.0
+  storage_path: "recordings"
+  max_files: 500
+
+cloud:
+  enabled: false
+  url: ""
+  api_key: ""
+  timeout_seconds: 5
+  retry_count: 3
+
+dashboard:
+  host: "0.0.0.0"
+  port: 8080
+  websocket_push_interval_ms: 50

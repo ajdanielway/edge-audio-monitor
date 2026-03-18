@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "edge-monitor",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "edge.main"],
+      "port": 8080
+    },
+    {
+      "name": "cloud-server",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "cloud.main"],
+      "port": 8081
+    }
+  ]
+}

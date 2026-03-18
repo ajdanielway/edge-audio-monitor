@@ -1,0 +1,65 @@
+[project]
+name = "edge-audio-monitor"
+version = "0.1.0"
+description = "Smart Edge Audio Monitor - IoT sound classification with privacy-first cloud fallback"
+requires-python = ">=3.9"
+dependencies = [
+    # Audio
+    "sounddevice>=0.4.6",
+    "numpy>=1.24",
+    "scipy>=1.10",
+
+    # ML - Edge (install one of: tflite-runtime on Pi, tensorflow on dev machine)
+    # tensorflow and openwakeword are optional — install manually if needed
+
+
+    # Web
+    "fastapi>=0.100",
+    "uvicorn[standard]>=0.22",
+    "websockets>=11.0",
+
+    # HTTP client (cloud communication)
+    "httpx>=0.24",
+
+    # Config
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+]
+
+[project.optional-dependencies]
+pi = [
+    "tflite-runtime>=2.14",
+    "openwakeword>=0.6",
+]
+cloud = [
+    "tensorflow>=2.14",
+]
+ml = [
+    "tensorflow>=2.14",
+    "openwakeword>=0.6",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "ruff>=0.1",
+]
+
+[project.scripts]
+edge-monitor = "edge.main:main"
+cloud-server = "cloud.main:main"
+
+[tool.setuptools.packages.find]
+include = ["edge*", "cloud*", "dashboard*"]
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edge Audio Monitor</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Edge Audio Monitor</h1>
+        <div id="status-indicator" class="status disconnected">
+            <span class="dot"></span>
+            <span id="status-text">Disconnected</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="grid">
+            <!-- dB Meter -->
+            <section class="card meter-card">
+                <h2>Audio Level</h2>
+                <div class="meter-container">
+                    <canvas id="db-meter" width="120" height="300"></canvas>
+                    <div class="meter-labels">
+                        <span id="db-value" class="db-value">-- dB</span>
+                        <span id="peak-value" class="peak-value">Peak: --</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FFT Spectrum -->
+            <section class="card spectrum-card">
+                <h2>Frequency Spectrum</h2>
+                <canvas id="spectrum" width="600" height="250"></canvas>
+            </section>
+
+            <!-- Sound Events -->
+            <section class="card events-card">
+                <h2>Detected Events</h2>
+                <div id="event-log" class="event-log">
+                    <p class="placeholder">Listening for sounds...</p>
+                </div>
+            </section>
+
+            <!-- Alerts -->
+            <section class="card alerts-card">
+                <h2>Alerts</h2>
+                <div id="alert-log" class="alert-log">
+                    <p class="placeholder">No alerts yet</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="/js/websocket.js"></script>
+    <script src="/js/db_meter.js"></script>
+    <script src="/js/spectrum.js"></script>
+    <script src="/js/event_log.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
